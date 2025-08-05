@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV Trip Planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Screen 1: Start Screen -->
+    <div id="start-screen" class="screen active">
+        <div class="header">
+            <div class="header-content">
+                <h1>Plan Your Trip</h1>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="input-group">
+                <div class="input-field">
+                    <i class="fas fa-car"></i>
+                    <div class="input-content">
+                        <label>Start Location</label>
+                        <input type="text" placeholder="Enter your starting point" id="start-location">
+                    </div>
+                </div>
+                
+                <div class="input-field">
+                    <i class="fas fa-bullseye"></i>
+                    <div class="input-content">
+                        <label>Destination</label>
+                        <input type="text" placeholder="Where are you heading?" id="destination">
+                    </div>
+                </div>
+                
+                <div class="input-field">
+                    <i class="fas fa-car-side"></i>
+                    <div class="input-content">
+                        <label>Vehicle Selection</label>
+                        <select id="vehicle-select">
+                            <option>Tesla Model 3 (300mi range)</option>
+                            <option>Tesla Model Y (330mi range)</option>
+                            <option>BMW i4 (301mi range)</option>
+                            <option>Audi e-tron (222mi range)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-primary" onclick="navigateTo('trip-summary')">
+                Plan Route
+            </button>
+            
+            <div class="recent-trips">
+                <h3>Recent Trips</h3>
+                <div class="trip-card" onclick="fillRecentTrip('Home', 'Work')">
+                    <div class="trip-icons">
+                        <i class="fas fa-home"></i>
+                        <i class="fas fa-arrow-right"></i>
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="trip-info">
+                        <span>Home → Work</span>
+                        <small>45 min • 23 miles</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 2: Trip Summary -->
+    <div id="trip-summary" class="screen">
+        <div class="header">
+            <button class="btn-back" onclick="navigateTo('start-screen')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1>Trip Summary</h1>
+        </div>
+        
+        <div class="map-container">
+            <div class="map-placeholder">
+                <div class="route-line"></div>
+                <div class="map-pin start-pin">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="map-pin end-pin">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="map-pin charging-pin">
+                    <i class="fas fa-bolt"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="trip-overview">
+                <div class="overview-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>245 miles • 4h 15m</span>
+                </div>
+                <div class="overview-item">
+                    <i class="fas fa-battery-three-quarters"></i>
+                    <span>2 charging stops needed</span>
+                </div>
+                <div class="overview-item">
+                    <i class="fas fa-bolt"></i>
+                    <span>85% battery remaining</span>
+                </div>
+            </div>
+            
+            <div class="charging-stops">
+                <h3>Charging Stops</h3>
+                <div class="charging-card" onclick="openChargingModal()">
+                    <div class="charger-info">
+                        <i class="fas fa-bolt"></i>
+                        <div>
+                            <h4>Tesla Supercharger</h4>
+                            <p>120 miles • 25 min charge</p>
+                        </div>
+                    </div>
+                    <div class="amenities">
+                        <i class="fas fa-pizza-slice"></i>
+                        <i class="fas fa-restroom"></i>
+                        <i class="fas fa-coffee"></i>
+                        <span class="status available">Available</span>
+                    </div>
+                </div>
+                
+                <div class="charging-card">
+                    <div class="charger-info">
+                        <i class="fas fa-bolt"></i>
+                        <div>
+                            <h4>Electrify America</h4>
+                            <p>180 miles • 30 min charge</p>
+                        </div>
+                    </div>
+                    <div class="amenities">
+                        <i class="fas fa-hamburger"></i>
+                        <i class="fas fa-restroom"></i>
+                        <span class="status available">Available</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn-secondary" onclick="navigateTo('alternative-routes')">
+                    View Route
+                </button>
+                <button class="btn-primary" onclick="navigateTo('live-navigation')">
+                    Start Trip
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 3: Charging Stop Modal -->
+    <div id="charging-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="btn-close" onclick="closeChargingModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h2>Tesla Supercharger</h2>
+                <p>120 miles from start</p>
+            </div>
+            
+            <div class="modal-body">
+                <div class="detail-section">
+                    <h3>Charger Details</h3>
+                    <div class="detail-item">
+                        <i class="fas fa-plug"></i>
+                        <span>Type: CCS Combo</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-bolt"></i>
+                        <span>Speed: 250kW</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Available: 4/8 stalls</span>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3>Amenities</h3>
+                    <div class="amenity-item">
+                        <i class="fas fa-pizza-slice"></i>
+                        <span>Pizza Place (2 min walk)</span>
+                    </div>
+                    <div class="amenity-item">
+                        <i class="fas fa-restroom"></i>
+                        <span>Restrooms (on-site)</span>
+                    </div>
+                    <div class="amenity-item">
+                        <i class="fas fa-coffee"></i>
+                        <span>Coffee Shop (5 min walk)</span>
+                    </div>
+                    <div class="amenity-item">
+                        <i class="fas fa-wifi"></i>
+                        <span>Free WiFi</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-primary full-width" onclick="addToRoute()">
+                Add to Route
+            </button>
+        </div>
+    </div>
+
+    <!-- Screen 4: Alternative Routes -->
+    <div id="alternative-routes" class="screen">
+        <div class="header">
+            <button class="btn-back" onclick="navigateTo('trip-summary')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1>Route Options</h1>
+        </div>
+        
+        <div class="content">
+            <div class="route-card recommended" onclick="selectRoute(this)">
+                <div class="route-badge">🥇</div>
+                <div class="route-info">
+                    <h3>Recommended Route</h3>
+                    <p>245 miles • 4h 15m</p>
+                    <p>🔋 2 stops • 55 min charging</p>
+                    <p>🚗 Low traffic</p>
+                </div>
+            </div>
+            
+            <div class="route-card" onclick="selectRoute(this)">
+                <div class="route-badge">🥈</div>
+                <div class="route-info">
+                    <h3>Scenic Route</h3>
+                    <p>265 miles • 4h 45m</p>
+                    <p>🔋 3 stops • 75 min charging</p>
+                    <p>🌄 Mountain views</p>
+                </div>
+            </div>
+            
+            <div class="route-card" onclick="selectRoute(this)">
+                <div class="route-badge">🥉</div>
+                <div class="route-info">
+                    <h3>Fastest Route</h3>
+                    <p>235 miles • 3h 55m</p>
+                    <p>🔋 1 stop • 35 min charging</p>
+                    <p>⚠️ Heavy traffic expected</p>
+                </div>
+            </div>
+            
+            <button class="btn-primary" onclick="navigateTo('trip-summary')">
+                Select Route
+            </button>
+        </div>
+    </div>
+
+    <!-- Screen 5: Live Navigation -->
+    <div id="live-navigation" class="screen">
+        <div class="nav-map">
+            <div class="map-placeholder nav-map-placeholder">
+                <div class="route-line"></div>
+                <div class="turn-indicator">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="direction-card">
+            <h3>Turn right in 500 ft</h3>
+            <p>onto Main Street</p>
+        </div>
+        
+        <div class="battery-status">
+            <div class="battery-info">
+                <i class="fas fa-battery-three-quarters"></i>
+                <span>85% • Next: Tesla SC</span>
+            </div>
+            <div class="battery-details">
+                <span>45 miles • 35 min remaining</span>
+            </div>
+        </div>
+        
+        <div class="nav-controls">
+            <button class="btn-secondary">
+                <i class="fas fa-pause"></i>
+                <span>Pause</span>
+            </button>
+            <button class="btn-danger">
+                <i class="fas fa-stop"></i>
+                <span>End Trip</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 

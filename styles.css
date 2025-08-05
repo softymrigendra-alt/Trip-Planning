@@ -1,0 +1,752 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F5F5F5;
+    color: #424242;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* Screen Management */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #F5F5F5;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-out;
+    overflow-y: auto;
+}
+
+.screen.active {
+    transform: translateX(0);
+}
+
+/* Header Styles */
+.header {
+    background-color: #FFFFFF;
+    padding: 16px;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #424242;
+}
+
+.btn-back {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #424242;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.btn-back:hover {
+    background-color: #F0F0F0;
+}
+
+/* Content Styles */
+.content {
+    padding: 24px 16px;
+    max-width: 375px;
+    margin: 0 auto;
+}
+
+/* Input Fields */
+.input-group {
+    margin-bottom: 32px;
+}
+
+.input-field {
+    background-color: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-field:focus-within {
+    border-color: #00C853;
+    box-shadow: 0px 0px 0px 3px rgba(0,200,83,0.1);
+}
+
+.input-field i {
+    font-size: 20px;
+    color: #666666;
+    margin-right: 12px;
+    width: 24px;
+    text-align: center;
+}
+
+.input-content {
+    flex: 1;
+}
+
+.input-content label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: #666666;
+    margin-bottom: 4px;
+}
+
+.input-content input,
+.input-content select {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: #424242;
+    background: transparent;
+}
+
+.input-content input::placeholder {
+    color: #999999;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #00C853;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 16px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: 0px 4px 12px rgba(0,200,83,0.3);
+}
+
+.btn-primary:hover {
+    background-color: #00B248;
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    background-color: #FFFFFF;
+    color: #00C853;
+    border: 1px solid #00C853;
+    border-radius: 8px;
+    padding: 16px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-secondary:hover {
+    background-color: #F0F8F0;
+}
+
+.btn-secondary:active {
+    transform: scale(0.98);
+}
+
+.btn-danger {
+    background-color: #F44336;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 16px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-danger:hover {
+    background-color: #D32F2F;
+}
+
+.btn-danger:active {
+    transform: scale(0.98);
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* Recent Trips */
+.recent-trips {
+    margin-top: 32px;
+}
+
+.recent-trips h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #424242;
+}
+
+.trip-card {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+}
+
+.trip-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 4px 16px rgba(0,0,0,0.15);
+}
+
+.trip-icons {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.trip-icons i {
+    font-size: 16px;
+    color: #666666;
+    margin-right: 8px;
+}
+
+.trip-info span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #424242;
+}
+
+.trip-info small {
+    font-size: 12px;
+    color: #666666;
+}
+
+/* Map Container */
+.map-container {
+    height: 240px;
+    background-color: #E8F5E8;
+    position: relative;
+    overflow: hidden;
+}
+
+.map-placeholder {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.route-line {
+    position: absolute;
+    top: 50%;
+    left: 20%;
+    right: 20%;
+    height: 3px;
+    background-color: #00C853;
+    border-radius: 2px;
+}
+
+.map-pin {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #FFFFFF;
+}
+
+.start-pin {
+    background-color: #00C853;
+    left: 15%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.end-pin {
+    background-color: #F44336;
+    right: 15%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.charging-pin {
+    background-color: #FF9800;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Trip Overview */
+.trip-overview {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0px 4px 16px rgba(0,0,0,0.1);
+}
+
+.overview-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.overview-item:last-child {
+    margin-bottom: 0;
+}
+
+.overview-item i {
+    font-size: 20px;
+    color: #00C853;
+    margin-right: 12px;
+    width: 24px;
+    text-align: center;
+}
+
+.overview-item span {
+    font-size: 16px;
+    color: #424242;
+}
+
+/* Charging Stops */
+.charging-stops h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #424242;
+}
+
+.charging-card {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+}
+
+.charging-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 4px 16px rgba(0,0,0,0.15);
+}
+
+.charger-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.charger-info i {
+    font-size: 24px;
+    color: #FF9800;
+    margin-right: 12px;
+}
+
+.charger-info h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #424242;
+    margin-bottom: 4px;
+}
+
+.charger-info p {
+    font-size: 14px;
+    color: #666666;
+}
+
+.amenities {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.amenities i {
+    font-size: 16px;
+    color: #666666;
+}
+
+.status {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-left: auto;
+}
+
+.status.available {
+    background-color: #E8F5E8;
+    color: #00C853;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.action-buttons .btn-secondary,
+.action-buttons .btn-primary {
+    flex: 1;
+}
+
+/* Modal Styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.25s ease-out;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: #FFFFFF;
+    border-radius: 16px 16px 0 0;
+    width: 100%;
+    max-width: 375px;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s ease-out;
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid #E0E0E0;
+    position: relative;
+}
+
+.btn-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #666666;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.btn-close:hover {
+    background-color: #F0F0F0;
+}
+
+.modal-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #424242;
+    margin-bottom: 4px;
+}
+
+.modal-header p {
+    font-size: 14px;
+    color: #666666;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.detail-section {
+    margin-bottom: 24px;
+}
+
+.detail-section h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #424242;
+    margin-bottom: 12px;
+}
+
+.detail-item,
+.amenity-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 12px;
+    background-color: #F8F9FA;
+    border-radius: 8px;
+}
+
+.detail-item i,
+.amenity-item i {
+    font-size: 20px;
+    color: #666666;
+    margin-right: 12px;
+    width: 24px;
+    text-align: center;
+}
+
+.detail-item span,
+.amenity-item span {
+    font-size: 14px;
+    color: #424242;
+}
+
+/* Alternative Routes */
+.route-card {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+    border: 2px solid transparent;
+}
+
+.route-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 4px 16px rgba(0,0,0,0.15);
+}
+
+.route-card.selected {
+    border-color: #00C853;
+    background-color: #F0F8F0;
+}
+
+.route-card.recommended {
+    border-color: #00C853;
+    background-color: #F0F8F0;
+}
+
+.route-badge {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.route-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #424242;
+    margin-bottom: 8px;
+}
+
+.route-info p {
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 4px;
+}
+
+/* Live Navigation */
+.nav-map {
+    height: 500px;
+    background-color: #E8F5E8;
+    position: relative;
+}
+
+.nav-map-placeholder {
+    position: relative;
+}
+
+.turn-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background-color: #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: #00C853;
+    box-shadow: 0px 4px 16px rgba(0,0,0,0.2);
+}
+
+.direction-card {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px;
+    box-shadow: 0px 4px 16px rgba(0,0,0,0.15);
+}
+
+.direction-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #424242;
+    margin-bottom: 4px;
+}
+
+.direction-card p {
+    font-size: 14px;
+    color: #666666;
+}
+
+.battery-status {
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 0 16px 16px;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+}
+
+.battery-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.battery-info i {
+    font-size: 24px;
+    color: #00C853;
+    margin-right: 12px;
+}
+
+.battery-info span {
+    font-size: 14px;
+    color: #424242;
+    font-weight: 500;
+}
+
+.battery-details span {
+    font-size: 12px;
+    color: #666666;
+}
+
+.nav-controls {
+    display: flex;
+    gap: 12px;
+    padding: 0 16px 16px;
+}
+
+.nav-controls .btn-secondary,
+.nav-controls .btn-danger {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+@keyframes slideRight {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes slideLeft {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+    .content {
+        max-width: 480px;
+    }
+    
+    .modal-content {
+        max-width: 480px;
+        border-radius: 16px;
+        margin: 20px;
+    }
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #E0E0E0;
+    border-top: 2px solid #00C853;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus States */
+button:focus,
+input:focus,
+select:focus {
+    outline: 2px solid #00C853;
+    outline-offset: 2px;
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .btn-primary {
+        border: 2px solid #FFFFFF;
+    }
+    
+    .btn-secondary {
+        border: 2px solid #00C853;
+    }
+} 
